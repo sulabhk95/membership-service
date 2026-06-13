@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: firstclub-membership-service
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.firstclub: INFO
+    root: INFO
+
+membership:
+  optimistic-lock-retries: 3
+  async:
+    core-pool-size: 4
+    max-pool-size: 10
+    queue-capacity: 200
+  tiers:
+    SILVER:
+      perks:
+        - type: FREE_DELIVERY
+          description: "Free delivery on all orders"
+        - type: EXTENDED_RETURNS
+          description: "15-day extended returns"
+    GOLD:
+      perks:
+        - type: FREE_DELIVERY
+          description: "Free delivery on all orders"
+        - type: CASHBACK
+          description: "5% cashback on all purchases"
+          attributes:
+            percent: 5
+        - type: EARLY_ACCESS
+          description: "Early access to sales"
+        - type: EXTENDED_RETURNS
+          description: "30-day extended returns"
+    PLATINUM:
+      perks:
+        - type: FREE_DELIVERY
+          description: "Free delivery on all orders"
+        - type: CASHBACK
+          description: "10% cashback on all purchases"
+          attributes:
+            percent: 10
+        - type: EARLY_ACCESS
+          description: "Exclusive early access to all sales"
+        - type: DEDICATED_SUPPORT
+          description: "24/7 dedicated support"
+        - type: EXCLUSIVE_DEALS
+          description: "Exclusive platinum-only deals"
+        - type: PRIORITY_CHECKOUT
+          description: "Priority checkout"
+        - type: BIRTHDAY_BONUS
+          description: "Birthday bonus rewards"
